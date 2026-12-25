@@ -1,0 +1,67 @@
+#include <Adafruit_NeoPixel.h>
+
+const byte BUTTON_PIN = 2;   // button between D2 and GND
+const byte LED_PIN = 6;      // strip data input (DIN)
+const int NUM_LEDS = 30;     // change to match your strip
+
+const unsigned long BLINK_MS = 500;
+const unsigned long DEBOUNCE_MS = 30;
+
+Adafruit_NeoPixel strip(NUM_LEDS, LED_PIN, NEO_GRB + NEO_KHZ800);
+
+enum Mode { OFF, ON, BLINK };
+Mode mode = OFF;
+
+bool lastReading = HIGH;
+bool buttonState = HIGH;
+unsigned long lastChange = 0;
+unsigned long lastBlink = 0;
+bool blinkLit = false;
+
+void setStrip(bool lit) {
+  uint32_t color = lit ? strip.Color(255, 255, 255) : 0;  // white
+  strip.fill(color);
+  strip.show();
+}
+
+void setup() {
+  pinMode(BUTTON_PIN, INPUT_PULLUP);
+  strip.begin();
+  strip.setBrightness(50);   // 0-255, kept low to limit current
+  setStrip(false);
+}
+
+void loop() {
+  unsigned long now = millis();
+
+  bool reading = digitalRead(BUTTON_PIN);
+  if (reading != lastReading) {
+    lastChange = now;
+    lastReading = reading;
+  }
+
+  if (now - lastChange >= DEBOUNCE_MS && reading != buttonState) {
+    buttonState = reading;
+
+    if (buttonState == LOW) {        // pressed
+      if (mode == OFF) {
+        mode = ON;
+        setStrip(true);
+      } else if (mode == ON) {
+        mode = BLINK;
+        blinkLit = false;
+        setStrip(false);
+        lastBlink = now;
+      } else {
+        mode = OFF;
+        setStrip(false);
+      }
+    }
+  }
+
+  if (mode == BLINK && now - lastBlink >= BLINK_MS) {
+    lastBlink = now;
+    blinkLit = !blinkLit;
+    setStrip(blinkLit);
+  }
+}
