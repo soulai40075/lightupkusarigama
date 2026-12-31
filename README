@@ -1,2 +1,26 @@
-It's a light-up blinking kusarigama (toy weapon) that integrates extensive wiring with an Arduino Nano with 3 modes - solid, blink, and off. 
-Contains 25+ lights and resistors, has an on/off switch, and powered by 3 AA batteries. The perfect Christmas gift from a hobbyist!
+Light-Up Arduino Kusarigama
+
+I built this custom light-up toy kusarigama from scratch as a Christmas gift! It was a super fun hobbyist project that packs a surprising
+amount of intricate wiring into a cool prop. Getting everything routed cleanly inside the build took plenty of patience, a lot of solder,
+and a little bit of holiday spirit, making it a truly one-of-a-kind present.
+
+How It Works:
+
+The brain of the whole operation is an Arduino Nano tucked neatly inside.
+It drives a complex internal network of 25-30 individual LEDs (some died during building) and current-limiting resistors carefully wired 
+throughout the weapon to give it a bright, even glow. Using the onboard controls, you can easily cycle through three different lighting 
+modes depending on the vibe you want: solid, blink, and off.
+
+Power & Controls:
+
+To keep the kusarigama completely wireless and easy to swing around or display, the entire circuit runs on 3 standard AA batteries. The 
+battery pack is designed to hold four, but I stretched a paperclip through the remaining spot to make it function as normal.
+When it is time to swap them out, you do not need any special chargers—just pop in a fresh set. I also wired a physical on/off toggle 
+switch directly into the power line so you can completely cut electricity to the board and save battery life whenever you are done 
+showing it off.
+
+Build Notes:
+
+This was saimply a passion project built for fun, blending classic DIY electronics with prop making. 
+Between measuring out wire lengths, soldering all the resistors in place, and cramming the Arduino into the housing, 
+it was a great challenge that turned into an awesome finished piece.
